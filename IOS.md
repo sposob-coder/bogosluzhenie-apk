@@ -11,7 +11,8 @@
 |---|---|
 | `docs/` | Полная веб-версия приложения (22 файла, ~8 МБ) — это и есть «сборка» |
 | `docs/install.html` | Страница-инструкция «как поставить значок на iPhone» |
-| `functions/` | Прокси для Cloudflare Pages — отдают данные с azbyka.ru |
+| `docs/_worker.js` | Прокси Cloudflare Pages (advanced mode): `/azbyka/*` → `azbyka.ru` |
+| `functions/` | Тот же прокси для Git-интеграции (не используется в текущем деплое) |
 | `bogosluzhenie-test38.apk` | Android-сборка (как было) |
 
 Пути в `docs/` сделаны **относительными** (`./assets/...`), поэтому один и тот же
@@ -40,28 +41,31 @@ Pages нельзя: страница откроется, но данные по�
   (префикс `/azbyka` отбрасывается, то есть
   `/azbyka/worships/?…` → `https://azbyka.ru/worships/?…`)
 
-## Развертывание на Cloudflare Pages (бесплатно)
+## Готовое приложение (уже развёрнуто)
 
-Тариф Free: **100 000 запросов в сутки**, безлимитный трафик, HTTPS и поддомен
-`*.pages.dev` — всё включено, карта не нужна.
+Тариф Cloudflare Pages Free: **100 000 запросов в сутки**, безлимитный трафик,
+HTTPS и поддомен `*.pages.dev` — карта не нужна.
 
-1. Залейте репозиторий на GitHub (ветка `main` уже есть — нужны коммиты `docs/`, `functions/`, `IOS.md`).
-2. Откройте [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → вкладка **Pages** → **Connect to Git**.
-3. Выберите репозиторий `sposob-coder/bogosluzhenie-apk` и настройте:
-   - **Build command** — оставить пустым (сборка не нужна, `docs/` уже готов);
-   - **Build output directory** — `docs`;
-   - **Functions** — `functions` (обычно определяется сам);
-   - Framework preset — **None**.
-4. **Save and Deploy**. Через минуту появится ссылка вида
-   `https://bogosluzhenie.pages.dev`.
+- **само приложение:** https://bogosluzhenie-segodnya.pages.dev/
+- **инструкция для iPhone:** https://bogosluzhenie-segodnya.pages.dev/install.html
+- резерв (GitHub Pages, тексты служб не грузятся): https://sposob-coder.github.io/bogosluzhenie-apk/
 
-Дальше раздаёте пользователям две ссылки:
+На iPhone: открыть ссылку-инструкцию в Safari → «Поделиться» →
+«На экран “Домой”» → «Добавить». Значок откроется на весь экран, без адресной строки.
 
-- **само приложение:** `https://<имя-проекта>.pages.dev/`
-- **инструкция для iPhone:** `https://<имя-проекта>.pages.dev/install.html`
+## Как это развёрнуто
 
-На iPhone: открыть вторую ссылку в Safari → «Поделиться» → «На экран “Домой”» →
-«Добавить». Значок появится на рабочем экране и будет открываться на весь экран.
+Проект `bogosluzhenie-segodnya` создан в аккаунте Cloudflare через Pages API,
+статика загружена из `docs/` (Direct Upload). В корне `docs/` лежит
+`_worker.js` (advanced mode) — он проксирует `/azbyka/*` и `/worships/*` на
+`https://azbyka.ru`, поэтому у запросов тот же домен, что у страницы, и CORS
+не мешает. Папка `functions/` нужна только если переделывать деплой под
+Git-интеграцию.
+
+При повторном деплое через API: загрузить файлы по
+`POST /pages/assets/upload` (хэш — первые 32 символа BLAKE3 от base64-содержимого
+с добавлением расширения), затем создать деплой с полями `manifest` и
+`_worker.js`. Проще всего повторить деплой через `wrangler pages deploy docs`.
 
 ### Альтернатива: свой домен
 

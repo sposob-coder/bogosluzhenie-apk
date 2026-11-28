@@ -2,17 +2,17 @@
 
 Публичная сборка приложения «Богослужение сегодня» (тест 38).
 
-## iPhone / iOS (бесплатно, без App Store)
+## Открыть приложение (любая платформа)
 
-Из APK файл для iOS сделать нельзя (iOS не запускает Android-код), но
-веб-версия приложения лежит в репозитории в папке [`docs/`](docs/) — её можно
-открыть ссылкой и поставить значок на экран iPhone.
+**https://bogosluzhenie-segodnya.pages.dev/**
 
-- **Инструкция для iPhone:** откройте [`docs/install.html`](docs/install.html)
-  (после деплоя — `https://<домен>/install.html`) → «Поделиться» →
-  «На экран “Домой”».
-- **Как развернуть бесплатно:** см. [`IOS.md`](IOS.md) — Cloudflare Pages,
-  тариф Free (100 000 запросов в сутки), сборка не нужна.
+Работает в браузере на iPhone, Android и компьютере — установка не нужна.
+Тексты богослужений подтягиваются с azbyka.ru через прокси на том же домене.
+
+- **Инструкция для iPhone:** https://bogosluzhenie-segodnya.pages.dev/install.html
+  затем Safari → «Поделиться» → «На экран “Домой”».
+- Резервная ссылка (без текстов служб): https://sposob-coder.github.io/bogosluzhenie-apk/
+- Подробности: [`IOS.md`](IOS.md) — Cloudflare Pages, тариф Free, без карты.
 
 ## Установка на Android
 
