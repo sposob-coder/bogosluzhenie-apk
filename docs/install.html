@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1e9d6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Богослужения" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Как установить на iPhone — Богослужение сегодня</title>
+    <style>
+      :root {
+        --bg: #faf7f0;
+        --panel: #f1e9d6;
+        --ink: #2a2622;
+        --muted: #6b6459;
+        --line: #e2d9c4;
+        --accent: #7a5c2e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: max(24px, env(safe-area-inset-top)) 20px 64px;
+      }
+      header {
+        text-align: center;
+        padding: 24px 0 8px;
+      }
+      header img {
+        width: 88px;
+        height: 88px;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      }
+      h1 { font-size: 24px; margin: 16px 0 4px; }
+      .sub { color: var(--muted); margin: 0; }
+      .cta {
+        display: block;
+        margin: 24px 0 8px;
+        padding: 16px 20px;
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 14px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .cta.secondary {
+        background: transparent;
+        color: var(--accent);
+        border: 1.5px solid var(--accent);
+        margin-top: 10px;
+        font-size: 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      h2 { font-size: 18px; margin: 0 0 12px; }
+      ol { margin: 0; padding-left: 22px; }
+      li { margin: 8px 0; }
+      .step-n {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        margin-right: 6px;
+        background: var(--panel);
+        color: var(--accent);
+        border-radius: 50%;
+        font-size: 13px;
+        font-weight: 700;
+        vertical-align: 1px;
+      }
+      .note {
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .note strong { color: var(--ink); }
+      code {
+        background: var(--panel);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <img src="./icons/icon-512.png" alt="Богослужение сегодня" />
+        <h1>Богослужение сегодня</h1>
+        <p class="sub">Тексты богослужений на каждый день</p>
+      </header>
+
+      <a class="cta" href="./">Открыть приложение</a>
+      <a class="cta secondary" href="#" id="add-home">Как добавить значок на экран iPhone</a>
+
+      <div class="card" id="steps">
+        <h2>Установка на iPhone — 30 секунд</h2>
+        <ol>
+          <li>
+            <span class="step-n">1</span>
+            Откройте эту страницу в браузере <strong>Safari</strong>
+            (иконка 🧭 на экране iPhone; Chrome и Яндекс тоже работают, но
+            меню там выглядит иначе).
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            Нажмите кнопку <strong>«Поделиться»</strong> — квадрат со стрелкой
+            внизу по центру экрана.
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            В меню выберите <strong>«На экран “Домой”»</strong>.
+          </li>
+          <li>
+            <span class="step-n">4</span>
+            Нажмите <strong>«Добавить»</strong> в правом верхнем углу.
+          </li>
+        </ol>
+        <div class="note">
+          На экране появится значок приложения. Он открывается на весь экран,
+          без адресной строки — так же, как обычное приложение из App Store.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Важно знать</h2>
+        <div class="note" style="margin-top: 0">
+          <strong>Первый запуск — с интернетом.</strong> Приложение скачивает
+          себя целиком и сохраняет в память телефона. После этого оно
+          работает офлайн: Библия, псалтирь и служебные тексты доступны без сети.
+        </div>
+        <div class="note">
+          <strong>Обновления.</strong> Сами устанавливаются — при следующем
+          открытии подтянется новая версия. Если что-то отображается
+          некорректно, откройте Safari и обновите страницу.
+        </div>
+        <div class="note">
+          <strong>Удаление.</strong> Долгое нажатие на значок → «Убрать приложение»
+          → «Удалить приложение».
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Android</h2>
+        <p style="margin: 0">
+          APK-сборку для Android см. в
+          <a href="https://github.com/sposob-coder/bogosluzhenie-apk/releases/latest">релизах репозитория</a>.
+        </p>
+      </div>
+
+      <footer>
+        Приложение работает как веб-приложение (PWA) — App Store и
+        платная подписка не нужны.
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("add-home").addEventListener("click", function (e) {
+        e.preventDefault();
+        document.getElementById("steps").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    </script>
+  </body>
+</html>
