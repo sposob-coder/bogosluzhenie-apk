@@ -128,3 +128,16 @@ input[type=date]::-webkit-datetime-edit-day-field,input[type=date]::-webkit-date
   .service-footer{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .main-content{padding-bottom:24px}
 }
+
+/* Подвал полноэкранных окон: выше и с крупным красным крестом */
+.modal-panel>.win-foot{min-height:58px;padding:6px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.modal-panel>.win-foot .win-close-x{width:50px;height:50px;padding:0;border-radius:50%;background:#c0392b14}
+.modal-panel>.win-foot .win-close-x svg{width:28px;height:28px}
+.modal-panel>.win-foot .win-close-x:active{background:#c0392b26}
+
+/* Настройки: такой же подвал, закреплённый у нижнего края экрана */
+.settings-popup{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+.settings-popup .win-foot{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:76!important;min-height:58px;padding:6px 16px calc(8px + env(safe-area-inset-bottom,0px));border-radius:0}
+.settings-popup .win-close-x{width:50px;height:50px;padding:0;border-radius:50%;background:#c0392b14}
+.settings-popup .win-close-x svg{width:28px;height:28px}
+.settings-popup .win-close-x:active{background:#c0392b26}

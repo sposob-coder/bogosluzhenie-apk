@@ -1,6 +1,6 @@
 /* Service worker: офлайн-оболочка + кэш последних загруженных служб.
    Пути относительные — работает и в корне домена, и в подпапке (GitHub Pages). */
-const VERSION = 'v44-no-toolbar';
+const VERSION = 'v45-big-close';
 const SHELL_CACHE = `bogosluzheniya-shell-${VERSION}`;
 const DATA_CACHE = `bogosluzheniya-data-${VERSION}`;
 const SHELL = [
