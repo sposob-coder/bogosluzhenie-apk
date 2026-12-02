@@ -1,6 +1,6 @@
 /* Service worker: офлайн-оболочка + кэш последних загруженных служб.
    Пути относительные — работает и в корне домена, и в подпапке (GitHub Pages). */
-const VERSION = 'v40-pwa-3';
+const VERSION = 'v41-pwa-slavonic';
 const SHELL_CACHE = `bogosluzheniya-shell-${VERSION}`;
 const DATA_CACHE = `bogosluzheniya-data-${VERSION}`;
 const SHELL = [
