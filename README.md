@@ -1,6 +1,8 @@
-# Богослужение сегодня — тест 38
+# Богослужение сегодня — тест 48
 
-Публичная сборка приложения «Богослужение сегодня» (тест 38).
+Публичная сборка приложения «Богослужение сегодня» (тест 48).
+
+В этой версии молитвослов оставлен только на церковнославянском языке с ударениями: русские переводы и пояснения убраны.
 
 ## Открыть приложение (любая платформа)
 
@@ -16,20 +18,20 @@
 
 ## Установка на Android
 
-1. Скачайте [`bogosluzhenie-test38.apk`](https://github.com/sposob-coder/bogosluzhenie-apk/releases/latest/download/bogosluzhenie-test38.apk).
+1. Скачайте [`bogosluzhenie-test48.apk`](https://github.com/sposob-coder/bogosluzhenie-apk/releases/latest/download/bogosluzhenie-test48.apk).
 2. **Удалите прежнюю версию приложения** с телефона: сборка подписана отладочным ключом, поэтому обновление поверх старой версии невозможно.
 3. Откройте APK и разрешите установку из неизвестных источников.
 
 ## Проверка файла
 
-Контрольная сумма лежит рядом с APK в релизе (`bogosluzhenie-test38.apk.sha256`):
+Контрольная сумма лежит рядом с APK в релизе (`bogosluzhenie-test48.apk.sha256`):
 
 ```bash
-sha256sum -c bogosluzhenie-test38.apk.sha256
+sha256sum -c bogosluzhenie-test48.apk.sha256
 ```
 
 Ожидаемое значение:
 
 ```
-94b58aaf9dfb4d7f1654d8245c8d6924f46ee18b53d79f9ab89a5ca8ded51bee
+e9035669b9074d32736133024c0c445e89c1272b4b9e8322e696dd93a9d66806
 ```
