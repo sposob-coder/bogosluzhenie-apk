@@ -34,5 +34,5 @@ sha256sum -c bogosluzhenie-test48.apk.sha256
 Ожидаемое значение:
 
 ```
-e9035669b9074d32736133024c0c445e89c1272b4b9e8322e696dd93a9d66806
+7000c81042be0da24f7a7c1edb1f428fb0633feb1d6331f8def205537b1dc6aa
 ```
